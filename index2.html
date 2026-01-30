@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcelly - Gestión Mercado Libre Ecuador</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* VTEX/Yuju Style Theme */
+        :root {
+            --primary-blue: #134E9C;
+            --primary-blue-dark: #0F3D7A;
+            --primary-blue-light: #1A5FB4;
+            --gray-50: #F8F9FA;
+            --gray-100: #F1F3F5;
+            --gray-200: #E9ECEF;
+            --gray-300: #DEE2E6;
+            --gray-400: #CED4DA;
+            --gray-500: #ADB5BD;
+            --gray-600: #6C757D;
+            --gray-700: #495057;
+            --gray-800: #343A40;
+            --gray-900: #212529;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --info: #17A2B8;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+        }
+        
+        /* Header estilo VTEX */
+        .header-vtex {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Sidebar minimalista */
+        .sidebar-vtex {
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            min-height: calc(100vh - 64px);
+        }
+        
+        /* Cards estilo VTEX/Yuju */
+        .card-vtex {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Stat cards */
+        .stat-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(19, 78, 156, 0.1);
+        }
+        
+        /* Tabla estilo VTEX */
+        .table-vtex {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table-vtex thead {
+            background: var(--gray-50);
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .table-vtex th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            letter-spacing: 0.5px;
+        }
+        
+        .table-vtex td {
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .table-vtex tbody tr:hover {
+            background: var(--gray-50);
+        }
+        
+        /* Botones estilo VTEX */
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+            box-shadow: 0 4px 12px rgba(19, 78, 156, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+        
+        /* Badge estilo VTEX */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge-active {
+            background: #D4EDDA;
+            color: #155724;
+        }
+        
+        .badge-paused {
+            background: #FFF3CD;
+            color: #856404;
+        }
+        
+        .badge-draft {
+            background: #E2E3E5;
+            color: #383D41;
+        }
+        
+        /* Logo */
+        .logo-upcelly {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid var(--gray-200);
+            border-top-color: var(--primary-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Feed de actividad */
+        .activity-item {
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-200);
+            transition: background 0.2s;
+        }
+        
+        .activity-item:hover {
+            background: var(--gray-50);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar-vtex {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header-vtex">
+        <div class="px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="logo-upcelly">Upcelly</div>
+                    <div class="h-6 w-px bg-gray-300"></div>
+                    <span id="storeName" class="text-gray-600 font-medium">Mi Tienda Ecuador</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div id="connectionStatus" class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                    <span class="text-sm text-gray-600">Verificando conexión...</span>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button id="btnNotifications" class="p-2 hover:bg-gray-100 rounded-lg relative">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span id="notificationBadge" class="hidden absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    
+                    <div class="h-8 w-px bg-gray-300"></div>
+                    
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-blue-600 text-sm"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="flex">
+        <aside class="sidebar-vtex w-64">
+            <nav class="p-4">
+                <a href="#dashboard" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-lg mb-1 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-home w-5"></i>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                
+                <a href="#products" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg mb-1 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-box w-5"></i>
+                    <span class="font-medium">Publicaciones</span>
+                </a>
+                
+                <a href="#bulk-upload" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg mb-1 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-upload w-5"></i>
+                    <span class="font-medium">Carga Masiva</span>
+                </a>
+                
+                <div class="my-4 border-t border-gray-200"></div>
+                
+                <a href="#settings" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg mb-1 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-cog w-5"></i>
+                    <span class="font-medium">Configuración</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="flex-1 p-6">
+            <div id="dashboardSection">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">Productos Activos</span>
+                            <i class="fas fa-box-open text-blue-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="statsActiveProducts">-</div>
+                        <div class="text-xs text-gray-500 mt-1">Total publicados</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">Ventas Totales</span>
+                            <i class="fas fa-chart-line text-green-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="statsTotalSales">-</div>
+                        <div class="text-xs text-gray-500 mt-1">Unidades vendidas</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">Stock Total</span>
+                            <i class="fas fa-warehouse text-purple-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="statsTotalStock">-</div>
+                        <div class="text-xs text-gray-500 mt-1">Unidades disponibles</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">Envío Gratis</span>
+                            <i class="fas fa-shipping-fast text-orange-500"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="statsFreeShipping">-</div>
+                        <div class="text-xs text-gray-500 mt-1">Productos con envío gratis</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 card-vtex">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-lg font-semibold text-gray-900">Publicaciones Recientes</h2>
+                            <button class="btn-secondary text-sm">
+                                <i class="fas fa-filter mr-2"></i>
+                                Filtrar
+                            </button>
+                        </div>
+                        
+                        <div id="productsTableContainer">
+                            <div class="flex justify-center py-12">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-vtex">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-6">Actividad Reciente</h2>
+                        
+                        <div id="activityFeed" class="divide-y divide-gray-200">
+                            <div class="flex justify-center py-12">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="bulkUploadSection" class="hidden">
+                <div class="card-vtex max-w-4xl">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Carga Masiva de Productos</h2>
+                    
+                    <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-info-circle text-blue-600 mt-1"></i>
+                            <div class="text-sm text-blue-800">
+                                <p class="font-semibold mb-2">Reglas automáticas aplicadas:</p>
+                                <ul class="list-disc list-inside space-y-1 text-blue-700">
+                                    <li>Condición: Nuevo (automático)</li>
+                                    <li>Tipo: Premium / Gold Special (automático)</li>
+                                    <li>Envío gratis: Si precio ≥ $10 USD (automático)</li>
+                                    <li>Retiro en persona: No (automático)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <button id="btnDownloadTemplate" class="btn-secondary">
+                            <i class="fas fa-download mr-2"></i>
+                            Descargar Plantilla CSV
+                        </button>
+                    </div>
+                    
+                    <div id="dropZone" class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:border-blue-500 transition cursor-pointer">
+                        <i class="fas fa-cloud-upload-alt text-5xl text-gray-400 mb-4"></i>
+                        <p class="text-lg font-medium text-gray-700 mb-2">Arrastra tu archivo aquí</p>
+                        <p class="text-sm text-gray-500 mb-4">o haz clic para seleccionar</p>
+                        <p class="text-xs text-gray-400">CSV o Excel (máximo 500 productos)</p>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" class="hidden">
+                    </div>
+                    
+                    <div id="validationResults" class="hidden mt-6">
+                        </div>
+                </div>
+            </div>
+
+            <div id="settingsSection" class="hidden">
+                <div class="card-vtex max-w-4xl">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Configuración del Sistema</h2>
+                    <div class="border border-gray-200 rounded-lg p-6 bg-white flex items-center justify-between shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center">
+                                <i class="fas fa-plug text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Mercado Libre Ecuador</h3>
+                                <p class="text-sm text-gray-500">Vincula tu cuenta para sincronizar productos automáticamente.</p>
+                                <div id="settingsMeliStatus" class="mt-2 flex items-center gap-2"></div>
+                            </div>
+                        </div>
+                        <div id="settingsActionContainer">
+                            <button onclick="connectMercadoLibre()" class="btn-primary">
+                                <i class="fas fa-link mr-2"></i>Conectar MEC
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
